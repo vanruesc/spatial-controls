@@ -2,9 +2,8 @@ name: CD
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "v*"
+  release:
+    types: [published]
 
 permissions:
   id-token: write
@@ -15,25 +14,27 @@ jobs:
     name: Deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Git checkout
-        uses: actions/checkout@v7
-      - name: Install PNPM
-        uses: pnpm/action-setup@v6
+      - uses: actions/checkout@v7
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@v3
         with:
-          version: 11
-      - name: Install Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          registry-url: "https://registry.npmjs.org"
-          cache: "pnpm"
-      - name: Install and test
-        run: pnpm install-test --frozen-lockfile
-      - name: Publish
-        uses: JS-DevTools/npm-publish@v4
-        with:
-          provenance: true
-          ignore-scripts: true
+          runtime: node@26
+          cache: false
+      - name: Build and test
+        run: pnpm test
+      - name: Publish package
+        run: |
+          package=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v${version}" ]]; then
+            echo "::error::Release tag must match package.json (expected v${version})."
+            exit 1
+          fi
+          if pnpm view "$package@$version" version >/dev/null 2>&1; then
+            echo "::notice::$package@$version is already published, skipping."
+          else
+            pnpm publish --ignore-scripts --provenance
+          fi
       - uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
