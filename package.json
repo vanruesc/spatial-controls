@@ -39,6 +39,13 @@
 	"files": [
 		"dist"
 	],
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": ">=12 <13",
+			"onFail": "error"
+		}
+	},
 	"scripts": {
 		"build": "node esbuild",
 		"clean": "del-cli dist public",
