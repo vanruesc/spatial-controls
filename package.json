@@ -65,24 +65,24 @@
 		"three": "0.x.x"
 	},
 	"dependencies": {
-		"synthetic-event": "2.x.x"
+		"synthetic-event": "^2.0.2"
 	},
 	"devDependencies": {
-		"@tweakpane/core": "2.x.x",
-		"@types/node": "26.x.x",
-		"@types/three": "0.x.x",
-		"cpy-cli": "7.x.x",
-		"del-cli": "7.x.x",
-		"esbuild": "0.28.x",
-		"eslint": "10.x.x",
-		"eslint-config-aether": "3.x.x",
-		"npm-run-all": "4.x.x",
-		"serve": "14.x.x",
-		"three": "0.x.x",
-		"tsx": "4.x.x",
-		"tweakpane": "4.x.x",
-		"typedoc": "0.x.x",
-		"typedoc-plugin-mdn-links": "5.x.x",
-		"typescript": "6.0.x"
+		"@tweakpane/core": "^2.0.5",
+		"@types/node": "^26.6.12",
+		"@types/three": "^0.188.0",
+		"cpy-cli": "^7.0.0",
+		"del-cli": "^8.0.1",
+		"esbuild": "^0.28.2",
+		"eslint": "^10.17.0",
+		"eslint-config-aether": "^3.4.3",
+		"npm-run-all": "^4.1.5",
+		"serve": "^14.2.8",
+		"three": "^0.188.0",
+		"tsx": "^4.23.18",
+		"tweakpane": "^4.0.5",
+		"typedoc": "^0.28.20",
+		"typedoc-plugin-mdn-links": "^5.1.1",
+		"typescript": "^6.0.3"
 	}
 }
