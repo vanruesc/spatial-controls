@@ -4,24 +4,18 @@ on:
   pull_request:
   push:
     branches:
-      - "*"
+      - "**"
 
 jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
     steps:
-      - name: Git checkout
-        uses: actions/checkout@v7
-      - name: Install PNPM
-        uses: pnpm/action-setup@v6
+      - uses: actions/checkout@v7
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@v3
         with:
-          version: 11
-      - name: Install Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 26
-          registry-url: "https://registry.npmjs.org"
-          cache: "pnpm"
-      - name: Install and test
-        run: pnpm install-test --frozen-lockfile
+          runtime: node@26
+          cache: true
+      - name: Build and test
+        run: pnpm test
