@@ -39,8 +39,12 @@
 	"files": [
 		"dist"
 	],
-	"engines": {
-		"node": ">= 21"
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": ">=12 <13",
+			"onFail": "error"
+		}
 	},
 	"scripts": {
 		"build": "node esbuild",
